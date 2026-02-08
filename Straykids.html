@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Shrikhand&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Just+Another+Hand&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka&display=swap" rel="stylesheet">
+    <title>Straykids</title>
+
+    <style>
+        body {
+    	    margin: 20px;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255,255,255,0.3)), url(https://www.rollingstone.com/wp-content/uploads/2025/06/SKZ_Tour-Photo_1_90ffab.jpg?w=1024);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+        h1 {
+            font-family: "Pirata One", cursive;
+            font-size: 100px;
+            background: linear-gradient(to top right, #000000 0%, #9c0a0a 50%, #f5c8c8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        h2 {
+            color: #000000;
+            font-family: "Shrikhand", cursive;
+            font-size: 60px;
+        }
+        p {
+            font-family: 'Just Another Hand', cursive;
+            font-size: 48px;    
+            line-height: 1.4;
+            color: #000000;   
+        }
+        a {
+            font-size: 25px;
+            color: white;
+        }
+        .title-container {
+            display: flex;
+            gap: 20px; /* spazio tra titolo e immagine */
+        }
+        .title-img {
+            width: 120px;
+            height: 110px;
+        }
+        #carouselExample {
+            max-width: 620px;
+            margin: 0;
+        }
+        #carouselExample .carousel-inner .carousel-item {
+            height: 500px;
+        }
+        #carouselExample .carousel-inner .carousel-item img {
+            width: 200%;
+            height: 115%;
+            object-fit: cover;
+        }
+        #carouselExample .carousel-control-prev, #carouselExample .carousel-control-next {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .main-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        /* Contenitore che ritaglia */
+        .iframe-wrapper {
+            width: 700px;
+            height: 500px;
+            overflow: hidden;
+            background: white;
+        }
+        .external-page {
+            width: 100%;
+            height: 700px;
+            border: none;
+            transform: translateY(-200px);
+        }
+        .table-responsive {
+            overflow-x: auto;
+        }
+        .table-darkred-transparent {
+            background-color: rgba(139, 0, 0, 0.5);
+            color: white;
+        }
+        .table-darkred-transparent th {
+            background-color: rgba(96, 0, 0, 0.7);
+            color: white;
+        }
+        .table-darkred-transparent td {
+            background-color: rgba(139, 0, 0, 0.4);
+            color: white;
+            vertical-align: middle;
+        }
+        .table-darkred-transparent tbody tr:hover {
+            background-color: rgba(160, 0, 0, 0.6);
+        }
+        .table-darkred-transparent,
+        .table-darkred-transparent th,
+        .table-darkred-transparent td {
+            border-color: rgba(80, 0, 0, 0.8) !important;
+        }
+        .table-darkred-transparent img {
+            max-width: 100%;
+            height: auto;
+        }
+        .video-cell {
+            width: 40%;
+            overflow: hidden;
+        }
+        .video-cell iframe {
+            width: 100%;
+            height: 100%;
+        }
+        .flip-card {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 300px;
+            aspect-ratio: 1 / 1;
+            margin: auto;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s;
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .flip-card-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .flip-card-back {
+            background-color: rgba(212, 2, 2, 0.603);
+            color: white;
+            transform: rotateY(180deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(8px, 2vw, 20px);
+            text-align: center;
+            font-size: clamp(0.9rem, 2.5vw, 2rem);
+            line-height: 1.2;
+            overflow: hidden;
+        }
+        .flip-card-back p {
+            margin: 0;
+            font-size: 0.6em;
+            line-height: 1.25;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            font-family: 'Fredoka', sans-serif;
+        }
+        .album-cell {
+            width: 30%;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .album-wrapper {
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        .album-wrapper {
+            box-sizing: border-box;
+        }
+        td a {
+            display: block;
+            margin-bottom: 8px;
+            transition: transform 0.3s ease;
+            font-size: 25px;
+            color: white;
+            text-align: center;
+        }
+        td details[open] ~ a {
+            transform: translateY(-15px);
+        }
+        td details {
+            width: 100%;
+        }
+        td details summary {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            padding: 5px 0;
+            text-align: left;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        td details p {
+            overflow-y: auto;
+            margin: 0;
+            padding-top: 5px;
+            max-height: 200px; 
+            text-align: left;
+            font-family: 'Verdana', sans-serif;
+            font-size: 15px;
+            color: white;
+        }
+        .col {
+            background-color: #db0202;
+            border: 3px solid #8b0000;
+            border-radius: 10px;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 18px;
+        }
+        .inner-box {
+            background-color: #f05252;
+            border: 2px solid #ad0505;
+            border-radius: 8px;
+            width: 100px;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            box-shadow: 0px 1px 15px rgba(0, 0, 0, 0.733);
+            transition: transform 0.2s ease;
+        }
+        .inner-box:hover {
+            transform: scale(1.1);
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .hover-video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 12px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .hover-video img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hover-video:hover {
+            transform: scale(1.08);
+            box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.6);
+        }
+        .video-item {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .video-caption {
+            margin-top: 6px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(14px, 1.2vw, 18px);
+            text-align: center;
+            color: white;
+        }
+        .tiktok-container {
+            width: 320px;
+            height: 560px;
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+        }
+        .tiktok-container .tiktok-embed {
+            margin: 0 !important;
+            background: transparent !important;
+        }
+        .tiktok-container iframe {
+            width: 320px !important;
+            height: 560px !important;
+            border: none !important;
+            box-shadow: none !important;
+            top: -1%;
+            position: absolute;
+        }
+        .tiktok-grid {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 40px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+    </style>
+    
+    <script>
+        const killTikTokScroll = setInterval(() => { /*controlla ogni mezzo secondo per agire dopo Tik Tok*/
+            const embeds = document.querySelectorAll('.tiktok-embed iframe'); /*cerca l’iframe che TikTok crea su cui agire*/
+            embeds.forEach(iframe => {
+                iframe.style.overflow = 'hidden'; /*toglie la scrollbar*/
+                iframe.setAttribute('scrolling', 'no'); /*blocca lo scroll legacy*/
+                iframe.style.height = '100%';
+            });
+        }, 500);
+    </script>
+
+</head>
+<body>
+    
+    <div class="title-container">
+        <h1>Straykids</h1>
+        <img src="https://www.nicepng.com/png/full/848-8484368_stray-kids-worldwide-follow-us-on-facebook-and.png" alt="logo" class="title-img">
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    
+    <div class="main-container">
+    <div id="carouselExample" class="carousel slide">
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="https://i.pinimg.com/736x/31/db/59/31db590070aa9604eeffd8348c4b0ba3.jpg" class="d-block w-100" alt="Slide 1">
+        </div>
+        <div class="carousel-item">
+            <img src="https://i.pinimg.com/736x/80/da/81/80da811a5ba565b72e8005ca0e8e157f.jpg" class="d-block w-100" alt="Slide 2">
+        </div>
+        <div class="carousel-item">
+            <img src="https://i.pinimg.com/1200x/1c/02/95/1c0295eb0973af029f33034eca194854.jpg" class="d-block w-100" alt="Slide 3">
+        </div>
+    </div>
+    
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+    </div>
+
+    <div class="iframe-wrapper">
+        <iframe src="https://kworb.net/spotify/artist/2dIgFjalVxs4ThymZ67YCE_songs.html" class="external-page">
+        </iframe>
+    </div>
+    </div>
+    
+    <hr style="border: 5px solid #8B0000; opacity: 1;">
+    <h2>Chi sono?</h2>
+    <p>Stray Kids (spesso abbreviato in SKZ) sono un gruppo musicale sudcoreano della JYP Entertainment formatosi a Seul nel 2018 tramite l'omonimo reality show. La band è composta da otto membri: Bang Chan, Lee Know, Changbin, Hyunjin, Han, Felix, Seungmin e I.N; Woojin ha lasciato la band nel 2019.</p> 
+    <p>Gli Stray Kids autoproducono principalmente le loro registrazioni; il team di produzione principale si chiama 3Racha ed è composto da Bang Chan, Changbin e Han, anche se gli altri membri partecipano spesso alla scrittura dei brani.</p>
+    <p>Il leader, Bang Chan, ha selezionato personalmente ogni membro della band prima delle riprese dell'omonimo reality show del 2017, cosa insolita nel K-Pop, dove tale autorità è solitamente detenuta dai dirigenti e dai direttori creativi dell'agenzia.</p>
+    <p>Hanno esordito il 25 marzo 2018 con il loro primo album ufficiale intitolato I Am Not e con la pubblicazione del video District 9.</p>
+
+    <hr style="border: 5px solid #8B0000; opacity: 1;">
+    <h2>Brani preferiti ♡ </h2>
+        <table class="table table-hover table-bordered table-darkred-transparent text-center align-middle">
+            <thead>
+                <tr style="font-size: 20px;">
+                    <th scope="col">Brano</th>
+                    <th scope="col">Videoclip</th>
+                    <th scope="col">Album</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <a href="https://open.spotify.com/intl-it/track/0jvZ9caE53ubCQXMki6W23" target="_blank">1. TOPLINE (Ft. Tiger JK)</a>
+                        <details>
+                            <summary>Testo canzone</summary>
+                            <p>
+                                우린 선을 그어 TOPLINE <br>
+                                그 누가 감히 넘봐 TOP CLASS <br>
+                                더 높이 쌓여가는 KARMA <br>
+                                애초에 시작부터 달랐지 the one and only <br>
+                                행보와 업보로 뒷받침 타당하지 논리 <br>
+                                두 마리의 토끼를 잡아 높이와 거리 <br>
+                                선 넘지 말란 말도 필요 없지 <br>
+                                위를 넘진 못해 밑을 고개를 숙여 지나가 <br>
+                                우리 뒤꽁무니만 보고 따라오다 탈선 빗나가 <br>
+                                긴박한 시간 지난날 <br>
+                                많은 걸 챙길 필요 없어 여유 챙겨 <br>
+                                내 가사는 new line new area 개척 <br>
+                                Drawing, I'm moulding, I'm rolling my waves <br>
+                                Yeah I'm counting wins on the Grand Line <br>
+                                기준을 올리고 몰리는 모두가 brave <br>
+                                But they can't pass me I'm the Red Line <br>
+                                Just sing along, I'm dancing on the thin line <br>
+                                더 크게 더, 다 따라 부를 TOPLINE <br>
+                                밤새도록 gon' play, I can do this all day <br>
+                                'Cause we don't give a f- <br>
+                                우린 선을 그어 TOPLINE <br>
+                                그 누가 감히 넘봐 TOP CLASS <br>
+                                더 높이 쌓여가는 KARMA (KARMA) <br>
+                                BOM DIGI DIGI BOM BOM BOM BOM <br>
+                                TOPLINE 위에 박자 타지 우리 SHOW <br>
+                                Ha hotline 뜨거뜨거 WE ABOUT TO BLOW <br>
+                                TOPLINE (TOPLINE) <br>
+                                BOM DIGI DIGI BOM BOM BOM BOM <br>
+                                No gravity, 발 닿지 않는 땅 tympanic cavity 속 <br>
+                                We go 눈 흐려지는 빛 꼬리는 뒤로 흐르는 <br>
+                                시간 속에도 영원한 이 순간 never detour <br>
+                                두 눈 꽉 감아도 느낄 수 있다 <br>
+                                홀린 듯 따라 부를 TOPLINE에 끄덕거린다 <br>
+                                We skedaddle intoxicated razzle dazzle <br>
+                                터지는 방언들은 classic 나 다 내뱉는 대로 <br>
+                                뒤틀린 뫼비우스 띠 비트는 time travel <br>
+                                Look at me now <br>
+                                How 'bout now? You can't deny <br>
+                                But we're still running on this way 'cause we're never satisfied <br>
+                                이미 알 만한 사람 다 끄덕이지만 the reason why <br>
+                                아직 내 기준 못 미친 탓에 여전히 kept my speed on top <br>
+                                Ain't nobody can do it like us, hurry <br>
+                                날 따라올람 멀었다 but we're not cocky <br>
+                                Attention 여전히 넘쳐 passion <br>
+                                뒤에서 이만함 됐어라고 내뱉음 대답은 얼탱이가 없어 (question) <br>
+                                Drawing, I'm moulding, I'm rolling my waves <br>
+                                Yeah I'm counting wins on the Grand Line <br>
+                                기준을 올리고 몰리는 모두가 brave <br>
+                                But they can't pass me I'm the Red Line <br>
+                                Just sing along, I'm dancing on the thin line <br>
+                                더 크게 더, 다 따라 부를 TOPLINE <br>
+                                밤새도록 gon' play, I can do this all day <br>
+                                'Cause we don't give a f- <br>
+                                우린 선을 그어 TOPLINE <br>
+                                그 누가 감히 넘봐 TOP CLASS <br>
+                                더 높이 쌓여가는 KARMA (KARMA) <br>
+                                BOM DIGI DIGI BOM BOM BOM BOM <br>
+                                TOPLINE 위에 박자 타지 우리 SHOW <br>
+                                Ha hotline 뜨거뜨거 WE ABOUT TO BLOW <br>
+                                TOPLINE (TOPLINE) <br>
+                                BOM DIGI DIGI BOM BOM BOM BOM <br>
+                                발아래 천지가 보여 WE'RE THE TOPLINE <br>
+                                위만 보다 목이 뻐근하지 넌 <br>
+                                발아래 천지가 보여 WE'RE THE TOPLINE <br>
+                                위만 보다 목이 뻐근하지 넌 <br>
+                            </p>
+                        </details>
+                    </td>
+                    <td class="video-cell">
+                        <div class="ratio ratio-16x9 w-100">
+                        <iframe src="https://drive.google.com/file/d/1zfYFnVsfQ5DyivkDSfjldFZq-CqUH5B9/preview" allow="autoplay" allowfullscreen></iframe>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="flip-card">
+                        <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="https://i.scdn.co/image/ab67616d0000b273e27ba26bc14a563bf3d09882" alt="Album">
+                        </div>
+                        <div class="flip-card-back">
+                            <p><b>
+                                L'album 5-STAR celebra l'eccellenza e l'identità unica degli Stray Kids, definendoli come "classe speciale" (S-Class) nel panorama musicale, trasformando il concetto di "randagi" (stray) in quello di stelle affermate (star).
+                            </b></p>
+                        </div>
+                        </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="https://open.spotify.com/intl-it/track/05ib88vsMeLfwlAfrZyz99" target="_blank">2. TASTE (Lee Know, Hyunjin, Felix)</a>
+                        <details>
+                            <summary>Testo canzone</summary>
+                            <p>
+                                Fake eyes open <br>
+                                또 속아버린 아픔 <br>
+                                이참에 날 또 <br>
+                                가지고 놀아줘 <br>
+                                Fake eyes open <br>
+                                또 속아버린 아픔 <br>
+                                이참에 날 더 <br>
+                                망가지게 놀아줘 <br>
+                                It's like bad red roses <br>
+                                향기에 미쳐 호흡이 가빠짐 <br>
+                                아름다움에 가려진 짙고 두꺼운 가시 <br>
+                                Don't care about it 알고 있잖아 <br>
+                                베일에 싸인 눈동자 <br>
+                                헷갈린다면 지금 이 순간을 <br>
+                                즐겨 babe babe don't test me oh no <br>
+                                Babe babe don't get me wrong <br>
+                                거짓은 안 해 감히 <br>
+                                의미 부여한 이 밤의 <br>
+                                정답은 you can get me <br>
+                                오로지 you can get me <br>
+                                Whoo woo <br>
+                                Whoo <br>
+                                Yeah make you feel my love la la la <br>
+                                지금 너 come and taste me now <br>
+                                Yeah you better watch out <br>
+                                You're gonna like ah <br>
+                                그래 난 속삭여 la la la la <br>
+                                너와 나 둘 사이의 거릴 좁혀 <br>
+                                잠깐의 호흡과 맞닿아 true up <br>
+                                이 스윗한 공간에 빨라진 ah <br>
+                                이 스윗한 공간에 달궈진 <br>
+                                Just look at me <br>
+                                Just look at me babe day and night <br>
+                                Don't make me bad make me bad <br>
+                                I'm addicted to you <br>
+                                이미 길들여진 내 맘을 자극해 <br>
+                                Don't make me bad <br>
+                                Bad <br>
+                                Addicted to you <br>
+                                시작해 버린 이상 내 게 아님 안 돼 <br>
+                                Kiss me or leave me <br>
+                                어중간한 자리에 서고 싶지 않아 <br>
+                                Kiss me or hate me <br>
+                                Soft한 이 상황 속 날 봐줘 babe <br>
+                                My eyes are gettin' too loose <br>
+                                Can't repeat tying up with this strain <br>
+                                Instead of runnin' <br>
+                                I'm gon' mess it all up this second <br>
+                                이 순간을 간직해 나아가고 있기에 <br>
+                                푸른빛의 냉기가 도는 널 <br>
+                                붉게 물들여 이 공간에서 <br>
+                                So 자색의 합이 피어나는 flowers <br>
+                                이 조명에 눈멀어 또 빠진다 <br>
+                                곤란해 거짓말투성인 네 맘 <br>
+                                너 없인 아무것도 안 잡힌다 <br>
+                                Yeah make you feel my love la la la <br>
+                                지금 너 come and taste me now <br>
+                                Yeah you better watch out <br>
+                                You're gonna like ah <br>
+                                그래 난 속삭여 la la la la <br>
+                                너와 나 둘 사이의 거릴 좁혀 <br>
+                                잠깐의 호흡과 맞닿아 true up <br>
+                                이 스윗한 공간에 빨라진 ah <br>
+                                이 스윗한 공간에 달궈진 <br>
+                                Just look at me <br>
+                                Just look at me babe day and night <br>
+                                Don't make me bad make me bad <br>
+                                I'm addicted to you <br>
+                                이미 길들여진 내 맘을 자극해 <br>
+                                Don't make me bad <br>
+                                Bad <br>
+                                Addicted to you <br>
+                                시작해 버린 이상 내 게 아님 안 돼 <br>
+                            </p>
+                        </details>
+                    </td>
+                    <td class="video-cell">
+                        <div class="ratio ratio-16x9 w-100">
+                        <iframe src="https://drive.google.com/file/d/1pp_OL1pmyoF_vzmMh15L0akN4lKiQ6pt/preview" allow="autoplay" allowfullscreen></iframe>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="flip-card">
+                        <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="https://i.scdn.co/image/ab67616d0000b27385bcbbac459056ad6ee9426b" alt="Album">
+                        </div>
+                        <div class="flip-card-back">
+                            <p><b>
+                                L'album MAXIDENT deriva da una parola composta dall'unione dei termini inglesi "Maximum" e "Incident" e ruota attorno all'idea di un "incidente su larga scala" o un evento enorme e inaspettato che accade senza preavviso, come l'amore.
+                            </b></p>
+                        </div>
+                        </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="https://open.spotify.com/intl-it/track/41vockzXjFcX5ybTh6uhCA" target="_blank">3. Chk Chk Boom</a>
+                        <details>
+                            <summary>Testo canzone</summary>
+                            <p>
+                                Boom, boom, chk, chk, boom <br>
+                                정중앙 흑색의 저 점도 <br>
+                                맞춰, 내 재빠른 계획도 <br>
+                                허점 없이 완벽한 판도 <br>
+                                위에서 춤춰, 내 plan대로 keep going <br>
+                                Sick of this life, it's regular <br>
+                                승리를 너무 과식했지, 배불러 (ay, ay) <br>
+                                산책도 할 겸, 허리띠 매 둘러 <br>
+                                우린 우주로, 나머지 전부 kneel, I'm strong <br>
+                                Yeah, yeah, yeah, yeah, 안 되는 것도 없이, I do it (do it) <br>
+                                Just pull out my trigger, I got that (oh) <br>
+                                I'ma pop, pop, pop, take a shot, yeah <br>
+                                Shoot down my goals one by one, I snipe them <br>
+                                Filling up my truck, yeah, you want that ride (boom) <br>
+                                Hit you like a truck, I'ma make you fly (hi-hi-hit me with the best one, boom) <br>
+                                Boom, vamos, I know that you want it <br>
+                                Boom, lobos, we cannot stop hunting <br>
+                                Boom, ra-ta-ta-ta, I'ma make it <br>
+                                Boom, boom, chk, chk, boom <br>
+                                Boom, vamos, I know that you want it <br>
+                                Boom, chaos, we so catastrophic <br>
+                                Boom, ra-ta-ta-ta, I'ma make it <br>
+                                Boom, boom, chk, chk, boom <br>
+                                cliché 파괴 자체가 더 cliché <br>
+                                (Boom) 나에 대한 견해 전부 유지해 <br>
+                                (Boom) 바뀐 건 없어, I'm not a changed man <br>
+                                내 행보는 여전히 그다음 level에만 대입해 <br>
+                                목표치에 한 발씩, 한발치 더 다다랐지 <br>
+                                I'm the owner of my goal, 주인 잘 만난 복 <br>
+                                I make it right, 영점 조준 clear <br>
+                                정적을 깨 버리지, 나의 trigger, fire (fire) <br>
+                                저 끝까지 과녁을 더 위로 올려 (my amigo) <br>
+                                Filling up my truck, yeah, you want that ride (boom) <br>
+                                Hit you like a truck, I'ma make you fly (hi-hi-hit me with the best one, boom) <br>
+                                Boom, vamos, I know that you want it <br>
+                                Boom, lobos, we cannot stop hunting <br>
+                                Boom, ra-ta-ta-ta, I'ma make it <br>
+                                Boom, boom, chk, chk, boom <br>
+                                Boom, vamos, I know that you want it <br>
+                                Boom, chaos, we so catastrophic <br>
+                                Boom, ra-ta-ta-ta, I'ma make it <br>
+                                Boom, boom, chk, chk, boom <br>
+                                깊이 더 파고들어, my bullet goes 탕탕탕 <br>
+                                이건 la vida loca, 이건 good shot, shot, shot <br>
+                                깊이 더 파고들어, my bullet goes 탕탕탕 <br>
+                                이건 la vida loca <br>
+                                Boom, boom, chk, chk, boom <br>
+                            </p>
+                        </details>
+                    </td>
+                    <td class="video-cell">
+                        <div class="ratio ratio-16x9 w-100">
+                        <iframe src="https://drive.google.com/file/d/1niQ8aJYJaGXAVky-WnRDpcioDWO_vaUk/preview" allow="autoplay" allowfullscreen></iframe>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="flip-card">
+                        <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="https://i.scdn.co/image/ab67616d0000b27351700837cdbc6adddb88560a" alt="Album">
+                        </div>
+                        <div class="flip-card-back">
+                            <p><b>
+                                Il titolo ATE è un gioco di parole che unisce lo slang americano ("to ate" cioè ha mangiato nel senso di fare qualcosa in modo impeccabile) al numero otto (i membri del gruppo), richiamando al contempo il tema del "divorare" il palco.
+                            </b></p>
+                        </div>
+                        </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="https://open.spotify.com/intl-it/track/2vhT1g99dOFuh1EFv1fiGE" target="_blank">4. CREED</a>
+                        <details>
+                            <summary>Testo canzone</summary>
+                            <p>
+                                Skrt <br>
+                                I give life to my words <br>
+                                (Yeah, I'm doing what I say) <br>
+                                I reach heights from the dirt <br>
+                                (Yeah, I'm doing what I say) <br>
+                                You know I bite the way I bark <br>
+                                (Yeah, I'm doing what I say) <br>
+                                (Doing what I say, doing what I say) <br>
+                                It's so easy to make us better, we got the right timing <br>
+                                단 1초의 낭비도 없지 time is diamonds <br>
+                                This slaps 우리는 흐름을 직감해 타고 올라가지 plane <br>
+                                No arguments 투-투-투박한 음악으로 해줬지 proved it, I said <br>
+                                One day, we'll become the ones that they wanna be like <br>
+                                Bring it back 모두가 혼절해, 차지 기가 휴대폰처럼 yeah <br>
+                                한번 더 해 등반을, 가져와 우주선, 비행기, 안 맞아 이젠 <br>
+                                척이나 해, 괜찮은 듯 해봤자 모두 뒤에선 땀이나 빼 <br>
+                                Oh Lord, we're following our creed to make us lit, huh <br>
+                                I ain't trippin' 몹쓸 장애물엔 파쿠르 slide, jump <br>
+                                Clear your mind 이 기세를 몰아 levitate <br>
+                                절대 가지 않아, 빠른 길 'cause we make our own road, huh <br>
+                                We're always the same, no change 같은 생각이 역시 huh <br>
+                                쉽고 빠른 건 악마가 만든 향기로운 꽃 <br>
+                                하던 대로 하지, 믿는 그대로 직진 <br>
+                                We just (hoo, hoo, hoo, hoo) 최고 속력 speed up <br>
+                                I give life to my words <br>
+                                (Yeah, I'm doing what I say) <br>
+                                I reach heights from the dirt <br>
+                                (Yeah, I'm doing what I say) <br>
+                                You know I bite the way I bark <br>
+                                (Yeah, I'm doing what I say) <br>
+                                My creed will never fall apart <br>
+                                (Yeah, I'm doing what I say) <br>
+                                I give life to my words <br>
+                                (Yeah, I'm doing what I say) <br>
+                                I reach heights from the dirt <br>
+                                (Yeah, I'm doing what I say) <br>
+                                You know I bite the way I bark <br>
+                                (Yeah, I'm doing what I say) <br>
+                                (Doing what I say, doing what I say) <br>
+                                거짓이 드러나 모든 척 <br>
+                                있는 그대로 보여지는 컷 <br>
+                                스스로 파버릴 무덤과 덫 <br>
+                                뻔한 재미와 자극보단 진정성 <br>
+                                적은 대로 보여주는 것 <br>
+                                내뱉은 대로 보여주는 것 <br>
+                                허풍 떨듯 허세 가득 들은 <br>
+                                호주머니는 찢긴 지 오래전 <br>
+                                멋진 놈이 되기 위해 미친 듯이 가리지 않고 뛰어들었어 <br>
+                                현실의 벽이 높다 한들, 내 포부는 무릎 한번 안 꿇었어 <br>
+                                수없이 써 내려갈 업적들에 잉크 메마를 일 없는 펜촉 <br>
+                                조급할 필요 없는 my pace 오늘도 나를 더 재촉 <br>
+                                I keep my creed in my heart <br>
+                                'Cause holding on to it won't work at all, yeah <br>
+                                I'll make sure I get what I want <br>
+                                My creed, it keeps me breathing, uh, uh, yeah <br>
+                                I give life to my words <br>
+                                (Yeah, I'm doing what I say) <br>
+                                I reach heights from the dirt <br>
+                                (Yeah, I'm doing what I say) <br>
+                                You know I bite the way I bark <br>
+                                (Yeah, I'm doing what I say) <br>
+                                My creed will never fall apart <br>
+                                (Yeah, I'm doing what I say) <br>
+                                I give life to my words <br>
+                                (Yeah, I'm doing what I say) <br>
+                                I reach heights from the dirt <br>
+                                (Yeah, I'm doing what I say) <br>
+                                You know I bite the way I bark <br>
+                                (Yeah, I'm doing what I say) <br>
+                                (Doing what I say, doing what I say) <br>
+                            </p>
+                        </details>
+                    </td>
+                    <td class="video-cell">
+                        <div class="ratio ratio-16x9 w-100">
+                        <iframe src="https://drive.google.com/file/d/1weDDo14sAPJb8yB-S4vp3CHoc0ALU7Pn/preview" allow="autoplay" allowfullscreen></iframe>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="flip-card">
+                        <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="https://i.scdn.co/image/ab67616d0000b2734003b4bfaa44b5fd52b00be2" alt="Album">
+                        </div>
+                        <div class="flip-card-back">
+                            <p><b>
+                                L'album KARMA celebra il loro successo come risultato del loro duro lavoro (karma positivo), trasformando le sfide passate in forza, e ruota attorno all'idea di plasmare il proprio destino con determinazione.
+                            </b></p>
+                        </div>
+                        </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="https://open.spotify.com/intl-it/track/15nElWknZsgnSIfVihVCQf" target="_blank">5. DIVINE</a>
+                        <details>
+                            <summary>Testo canzone</summary>
+                            <p>
+                                All we need is love, dreams and Stray Kids <br>
+                                Hm, ascending, I take off, touch the sun <br>
+                                Cleansing the world, but I ain't done <br>
+                                This is the way I have my fun, oh, hey <br>
+                                Wha-wha-wha-what should I do? Just do what I want to do <br>
+                                그렇게 쏘아 올린 곡, 뚜뚜뚜 <br>
+                                무대 위의 거인 우릴 가리키는 문구 <br>
+                                범같이 범상치 않은 신선들의 출두 <br>
+                                Uh, yeah, fresh air 마셔 <br>
+                                Uh, yeah, make a new culture <br>
+                                Uh, yeah, 예술로 적셔 <br>
+                                취해, 앞다퉈 삐딱한 리듬에 맞춰 <br>
+                                놀며 만든 masterpiece <br>
+                                If you want more, follow me <br>
+                                도를 닦아 inner peace <br>
+                                Reviving, vibing, reboot the world <br>
+                                This that new pop (we make it right, we make it right) <br>
+                                Watch it go, "Pop" (we make it right, we make it right) <br>
+                                덩 기덕 쿵 더러러, 덩 기덕 쿵 더러러 <br>
+                                덩 기덕 쿵 더러러 (we make it right, we make it right) <br>
+                                Fall out from the real world <br>
+                                이젠 지구도 모자라, 승천해 하늘로 <br>
+                                신통방통한 요술을 부리는 <br>
+                                M-I-C로 모두를 놀래키고 <br>
+                                지치는구나, 이 세계의 법도, 다르지 우리 선도 <br>
+                                우린 정도 몰라, 우리네 모습에 범도 <br>
+                                지레 겁먹고 꽁무니 뒤로 숨겨 <br>
+                                Little punk, 애들 다시 줄 서 해 줄게 선도 <br>
+                                놀며 만든 masterpiece <br>
+                                If you want more, follow me <br>
+                                도를 닦아 inner peace <br>
+                                Reviving, vibing, reboot the world <br>
+                                This that new pop (we make it right, we make it right) <br>
+                                Watch it go, "Pop" (we make it right, we make it right) <br>
+                                덩 기덕 쿵 더러러, 덩 기덕 쿵 더러러 <br>
+                                덩 기덕 쿵 더러러 (we make it right, we make it right) <br>
+                                구름 위 난 철갑보다 단단해, 감히 판단해 봤자 모를 대답 <br>
+                                풍수지리상 내 앞길 창창해, 높이 활활, yeah <br>
+                                신선의 놀음에 껴든 저 아둔한 player <br>
+                                Let us show you how we play, it's not a game, bruh <br>
+                                덩 기덕 쿵 더러러, 덩 기덕 쿵 더러러 <br>
+                                덩 기덕 쿵 더러러 (we make it right, we make it right) <br>
+                                (This that new pop) 덩 기덕 쿵 더러러 <br>
+                                (Watch it go, "Pop") 덩 기덕 쿵 더러러 <br>
+                                (This that new pop) 덩 기덕 쿵 더러러 <br>
+                                (We make it right) ow! <br>
+                                Hoo, whoa (hoo, we make it right, we make it right) <br>
+                                Yeah, we do it every time, ooh, whoa (we make it right, we make it right) <br>
+                                Freestyling, vibing all day and night (we make it right, we make it right) <br>
+                                Oh, yeah, hoo, hoo (잘 놀았다) <br>
+                            </p>
+                        </details>                    
+                    </td>
+                    <td class="video-cell">
+                        <div class="ratio ratio-16x9 w-100">
+                        <iframe src="https://drive.google.com/file/d/1W4NColu0GiywtA6DBDqlSYZOoRQmqDdx/preview" allow="autoplay" allowfullscreen></iframe>
+                        </div>
+                    </td>
+                    <td class="album-cell">
+                        <div class="album-wrapper">
+                        <div class="flip-card">
+                        <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="https://i.scdn.co/image/ab67616d0000b27356e76da474c7b448315af4fb" alt="Album">
+                        </div>
+                        <div class="flip-card-back">
+                            <p><b>L'album DO IT è un invito a vivere il momento con istinto e determinazione, evitando esitazioni. Il concept esplora la dualità tra l'azione immediata e l'immersione totale nella propria passione artistica.</b></p>
+                        </div>
+                        </div>
+                        </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    
+    <hr style="border: 5px solid #8B0000; opacity: 1;">
+    <iframe src="https://drive.google.com/file/d/1RTExp27Dy_YaKstUeIwAbBTNDczITcKR/preview" width="640" height="480"></iframe>
+    <iframe src="https://drive.google.com/file/d/12EgXGvPu6AbXYnT4BIQoj3ucha5GRiPS/preview" width="640" height="480"></iframe>
+
+    <hr style="border: 5px solid #8B0000; opacity: 1;">
+    <h2>Special performance</h2>
+        <div class="video-grid">
+            <div class="video-item">
+                <a href="https://youtu.be/O8vKHaE4JHM?si=kyTkiyVg_hLDYVv9" target="_blank" class="hover-video">
+                    <img src="https://i.ytimg.com/vi/O8vKHaE4JHM/maxresdefault.jpg">
+                </a>
+                <p class="video-caption">Perfomance pre-debutto (2017)</p>
+            </div>
+
+            <div class="video-item">
+                <a href="https://youtu.be/8_pLQnZ09Hk?si=gqv87lO9vR-o9OP6" target="_blank" class="hover-video">
+                    <img src="https://pbs.twimg.com/media/E0UTCHZVEAU5koB.jpg">
+                </a>
+                <p class="video-caption">I'll be your man by Straykids <br>(Kingdom: Legendary War - 2021)</p>
+            </div>
+
+            <div class="video-item">
+                <a href="https://youtu.be/sCrDgMZ7cDI?si=rXl71RHbXXQGyZFc" target="_blank" class="hover-video">
+                    <img src="https://i.ytimg.com/vi/pamXzkz0EiM/maxresdefault.jpg">
+                </a>
+                <p class="video-caption">God's ddu-du ddu-du <br>(Kingdom: Legendary War - 2021)</p>
+            </div>
+        </div>
+        <br>
+        <div class="video-grid">
+            <div class="video-item">
+                <a href="https://youtu.be/BTA1iARSDGI?si=VeaCD-6CLHTO25Z6" target="_blank" class="hover-video">
+                    <img src="https://i.redd.it/mua7zr1njo781.jpg" width="470" height="300">
+                </a>
+                <p class="video-caption">Thunderous  - Christmas ver. (2021)</p>
+            </div>
+
+            <div class="video-item">
+                <a href="https://youtu.be/0QKhAdN-keY?si=Y87yA7uZCG_fZ4ke" target="_blank" class="hover-video">
+                    <img src="https://pbs.twimg.com/media/FmTLpPEXoBgMUvH?format=jpg&name=large" width="470" height="300">
+                </a>
+                <p class="video-caption">Venom + Maniac (MAMA 2022)</p>
+            </div>
+
+            <div class="video-item">
+                <a href="https://youtu.be/nj-LvcGfP4Y?si=M2Tc0bKg-0sXU74c" target="_blank" class="hover-video">
+                    <img src="https://i.ytimg.com/vi/qDc5WaJiRZk/maxresdefault.jpg" width="470" height="300">
+                </a>
+                <p class="video-caption">Sherlock by Straykids <br>(Seoul Magic School Fanmeeting 2024)</p>
+            </div>
+        </div>
+    
+    <hr style="border: 5px solid #8B0000; opacity: 1;">
+    <h2>Compilation video divertenti</h2>
+    <div class="tiktok-grid">   
+        <div class="tiktok-container">
+            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@editzxskz/video/7572291767786130710" data-video-id="7572291767786130710" style="max-width: 605px;min-width: 325px;" > <section></section></blockquote>
+        </div>
+        <div class="tiktok-container">
+            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@chvrryyy_/video/7398101230700023072" data-video-id="7398101230700023072" style="max-width: 605px;min-width: 325px;" > <section></section></blockquote>
+        </div>
+        <div class="tiktok-container">
+            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@smokyun/video/7558594298430655756" data-video-id="7558594298430655756" style="max-width: 605px;min-width: 325px;" > <section></section></blockquote>
+        </div>
+    </div>
+    <script async src="https://www.tiktok.com/embed.js"></script>
+
+    <hr style="border: 5px solid #8B0000; opacity: 1;">
+    <h2>Profili social</h2>
+    <div class="row text-center">
+        <div class="col">
+            <div class="inner-box">
+                <a href="https://straykids.jype.com/Default" target="_blank"><img src="https://1000logos.net/wp-content/uploads/2020/03/Stray-Kids-Logo.png" alt="Sito" width="80" height="80"></a>
+            </div>
+        </div>
+        <div class="col">
+            <div class="inner-box">
+                <a href="https://www.youtube.com/channel/UC9rMiEjNaCSsebs31MRDCRA" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Youtube_logo.png" alt="Youtube" width="70" height="50"></a>
+            </div>
+        </div>
+        <div class="col">
+            <div class="inner-box">
+                <a href="https://open.spotify.com/intl-it/artist/2dIgFjalVxs4ThymZ67YCE?si=WmtpJbkaRcOhhaOL9jJdYw" target="_blank"><img src="https://m.media-amazon.com/images/I/51rttY7a+9L.png" width="70" height="70"></a>
+            </div>
+        </div>
+        <div class="col">
+            <div class="inner-box">
+                <a href="https://www.instagram.com/realstraykids/" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg" alt="Instagram" width="65" height="65"></a>
+            </div>
+        </div>
+        <div class="col">
+            <div class="inner-box">
+                <a href="https://www.tiktok.com/@jypestraykids" target="_blank"><img src="https://store-images.s-microsoft.com/image/apps.4784.13634052595610511.c45457c9-b4af-46b0-8e61-8d7c0aec3f56.3d483847-81a6-4078-8f83-a35c5c38ee92?h=210" alt="Tik Tok" width="80" height="80"></a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
